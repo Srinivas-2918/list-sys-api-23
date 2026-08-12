@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:file="http://www.mulesoft.org/schema/mule/file"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="1ca7de50-bb4a-4dd2-a354-798cb3adf686" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="list-sys-api-23Flow" doc:id="4902f9cf-a8bb-45a5-b469-8384b162569d" >
+		<http:listener doc:name="Listener" doc:id="99af0b37-93e5-4a9d-86ed-fadf61a0201f" config-ref="HTTP_Listener_config" path="/list"/>
+		<logger level="INFO" doc:name="Logger" doc:id="fd1b00db-d9f1-4a86-980e-11b84ea61f98" message="#[payload]"/>
+		<file:list doc:name="List" doc:id="b1f07ecd-c30e-4443-9448-517236a72a2a" directoryPath="C:/Users/Dayana Bindu/OneDrive/Desktop/Mule Connectors/Input"/>
+		<ee:transform doc:name="Transform Message" doc:id="698ebe57-72a0-4f74-a8b7-12c9471451df" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload.attributes.fileName]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<foreach doc:name="For Each" doc:id="ad4a11f5-84c6-4a27-becc-97300a490db5" >
+			<set-variable value="#[payload]" doc:name="Set Variable" doc:id="61a8735a-a65f-453c-9433-131640611267" variableName="abcd"/>
+			<file:read doc:name="Read" doc:id="d738e775-a08d-4aac-b234-c5eb5598d042" path='#["C:/Users/Dayana Bindu/OneDrive/Desktop/Mule Connectors/Input/" ++ payload]'/>
+			<logger level="INFO" doc:name="Logger" doc:id="9570f832-a53e-4e79-b618-81b01d2d296c" message="#[payload]"/>
+			<file:write doc:name="Write" doc:id="c2bfea24-1971-4fd6-9b94-358651cbee27" path='#["C:/Users/Dayana Bindu/OneDrive/Desktop/Mule Connectors/Output/" ++ vars.abcd]'/>
+			<logger level="INFO" doc:name="Logger" doc:id="69baa606-091a-44d8-87ce-eb316d3a8f58" message="#[payload]"/>
+			<logger level="INFO" doc:name="Logger" doc:id="8291909f-0a9a-4a59-bb42-87a81376f252" />
+		</foreach>
+	</flow>
+</mule>
