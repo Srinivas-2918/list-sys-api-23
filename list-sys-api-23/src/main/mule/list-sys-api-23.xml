@@ -26,8 +26,6 @@ payload.attributes.fileName]]></ee:set-payload>
 			<file:read doc:name="Read" doc:id="d738e775-a08d-4aac-b234-c5eb5598d042" path='#["C:/Users/Dayana Bindu/OneDrive/Desktop/Mule Connectors/Input/" ++ payload]'/>
 			<logger level="INFO" doc:name="Logger" doc:id="9570f832-a53e-4e79-b618-81b01d2d296c" message="#[payload]"/>
 			<file:write doc:name="Write" doc:id="c2bfea24-1971-4fd6-9b94-358651cbee27" path='#["C:/Users/Dayana Bindu/OneDrive/Desktop/Mule Connectors/Output/" ++ vars.abcd]'/>
-			<logger level="INFO" doc:name="Logger" doc:id="69baa606-091a-44d8-87ce-eb316d3a8f58" message="#[payload]"/>
-			<logger level="INFO" doc:name="Logger" doc:id="8291909f-0a9a-4a59-bb42-87a81376f252" />
 		</foreach>
 	</flow>
 </mule>
